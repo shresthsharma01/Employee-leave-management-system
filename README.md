@@ -1,98 +1,223 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Employee Leave Management System (ELMS)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## 📌 Project Overview
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Employee Leave Management System (ELMS) is a backend application developed using NestJS, TypeORM, and PostgreSQL. It allows employees to apply for leaves, track leave requests, and enables HR/Admin to manage and review leave applications efficiently.
 
-## Description
+The system follows a layered architecture and implements authentication, authorization, validation, and proper error handling to ensure security and maintainability.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
+## 🚀 Features
 
-```bash
-$ pnpm install
+### Authentication
+
+* Employee Registration
+* Employee Login
+* JWT-Based Authentication
+* Password Encryption using bcrypt
+
+### Employee Features
+
+* View Profile
+* Update Profile
+* Apply for Leave
+* View Own Leave Requests
+* View Leave Details
+* Cancel Pending Leave Requests
+* View Notifications
+
+### HR/Admin Features
+
+* View All Employees
+* View Employee Details
+* Create Employee
+* Update Employee
+* Delete Employee
+* View All Leave Requests
+* Approve Leave Requests
+* Reject Leave Requests
+* Filter and Paginate Data
+
+---
+
+## 🛠️ Tech Stack
+
+* Framework: NestJS
+* Language: TypeScript
+* Database: PostgreSQL (Aiven)
+* ORM: TypeORM
+* Authentication: JWT (JSON Web Token)
+* Password Hashing: bcrypt
+* API Testing: Postman
+* Environment Management: dotenv
+
+---
+
+## 📂 Project Structure
+
+src/
+├── auth/
+├── employee/
+├── leave/
+├── admin/
+├── notification/
+├── common/
+├── entities/
+├── dto/
+├── guards/
+├── decorators/
+├── app.module.ts
+└── main.ts
+
+---
+
+## 🏗️ Architecture
+
+Controller → Service → Repository → PostgreSQL Database
+
+* Controller: Handles HTTP requests and responses.
+* Service: Contains business logic.
+* Repository: Interacts with the database using TypeORM.
+* Database: Stores employees and leave records.
+
+---
+
+## 👥 Roles
+
+### Employee
+
+* Manage profile
+* Apply for leave
+* View personal leave history
+* Cancel pending requests
+
+### HR
+
+* Review leave requests
+* Approve or reject leaves
+* View employee records
+
+### Admin
+
+* Manage employees
+* Manage leave requests
+* Access all system functionalities
+
+---
+
+## 📊 Leave Status
+
+* PENDING
+* APPROVED
+* REJECTED
+* CANCELLED
+
+---
+
+## 🔒 Business Rules
+
+* One employee can submit multiple leave requests.
+* Employees cannot apply for overlapping leave periods.
+* Only HR and Admin can approve or reject leave requests.
+* Employees can only access their own leave records.
+* Only pending leave requests can be cancelled.
+* Approved or rejected requests cannot be modified.
+* Every action is recorded with timestamps for auditing.
+
+---
+
+## 📌 API Modules
+
+### Auth Module
+
+* POST /auth/register
+* POST /auth/login
+
+### Employee Module
+
+* GET /employee/profile
+* PUT /employee/profile
+
+### Leave Module
+
+* POST /leave
+* GET /leave
+* GET /leave/:id
+* PATCH /leave/:id/cancel
+
+### Admin Module
+
+* GET /admin/employees
+* GET /admin/employees/:id
+* POST /admin/employees
+* PUT /admin/employees/:id
+* DELETE /admin/employees/:id
+* GET /admin/leaves
+* PATCH /admin/leaves/:id/approve
+* PATCH /admin/leaves/:id/reject
+
+---
+
+## 📄 Environment Variables
+
+Create a `.env` file and add the following:
+
+```env
+PORT=3000
+
+DB_HOST=
+DB_PORT=
+DB_USERNAME=
+DB_PASSWORD=
+DB_NAME=
+
+JWT_SECRET=
+JWT_EXPIRES_IN=
 ```
 
-## Compile and run the project
+---
+
+## ⚙️ Installation
 
 ```bash
-# development
-$ pnpm run start
+# Clone repository
+git clone <repository-url>
 
-# watch mode
-$ pnpm run start:dev
+# Install dependencies
+npm install
 
-# production mode
-$ pnpm run start:prod
+# Run application
+npm run start:dev
 ```
 
-## Run tests
+---
 
-```bash
-# unit tests
-$ pnpm run test
+## 🧪 Testing
 
-# e2e tests
-$ pnpm run test:e2e
+API testing can be performed using Postman.
 
-# test coverage
-$ pnpm run test:cov
+Example:
+
+```http
+POST /auth/login
+POST /leave
+GET /leave
+PATCH /leave/:id/cancel
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## 🎯 Future Enhancements
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+* Email Notifications
+* Leave Balance Management
+* Dashboard and Analytics
+* File Upload for Documents
+* Reporting and Export Functionality
 
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
-```
+---
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 📜 License
 
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is developed for learning purposes and demonstrates the implementation of a secure and scalable Employee Leave Management System using NestJS and PostgreSQL.

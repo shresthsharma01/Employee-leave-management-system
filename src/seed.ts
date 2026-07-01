@@ -102,5 +102,4 @@ async function seed() {
 
   await AppDataSource.destroy();
 }
-
 seed().catch(console.error);
